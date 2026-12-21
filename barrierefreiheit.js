@@ -1,4 +1,4 @@
-// barrierefreiheit.js — eigenes Accessibility-Widget, kein Elementor/Ally noetig
+// Eigenes Widget für Barrierefreiheit
 // speichert Einstellungen in localStorage, laeuft auf jeder reinen HTML-Seite
 (function(){
 
@@ -35,7 +35,7 @@
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
   }
 
-  // Styles
+  // Stile
   var css = ''
   + '.pxa-btn{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(20px + env(safe-area-inset-right,0px));left:auto;width:52px;height:52px;border-radius:50%;background:#384E33;border:none;cursor:pointer;z-index:99997;box-shadow:0 4px 16px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:transform .2s}'
   + '.pxa-btn:hover{transform:scale(1.06)}'
@@ -181,9 +181,8 @@
     '<div class="pxa-foot">Land Harz Praxis Dr. med. Christian Müller</div>';
 
   function anhaengen(){
-    // als Geschwister von <body> anhaengen (nicht als Kind) - so bleibt das
-    // Widget von Graustufen-Filter und Kontrast-Overrides unberuehrt, die
-    // auf body/body * zielen
+    // Widget neben body einhängen, damit Filter es nicht mitändern
+
     document.documentElement.appendChild(btn);
     document.documentElement.appendChild(panel);
     document.documentElement.appendChild(reveal);
@@ -216,9 +215,8 @@
       });
     });
 
-    // nicht reagieren wenn die Beruehrung/Maus gerade ueber dem Widget
-    // selbst ist (Panel, Button, Einblenden) - sonst springt die Maske beim
-    // Bedienen der eigenen Buttons (z.B. Schliessen oben im Panel) dorthin
+    // nicht reagieren, wenn Zeiger über dem Widget ist
+
     function istImWidget(el){
       return !!(el && el.closest && (el.closest('.pxa-panel') || el.closest('.pxa-btn') || el.closest('.pxa-reveal')));
     }
@@ -227,9 +225,8 @@
       if(!state.lesemaske || istImWidget(e.target)) return;
       positioniereMaske(e.clientY);
     });
-    // Lesemaske folgt dem Finger - ohne das gibt es auf Handy/Tablet gar
-    // kein mousemove und die Maske bleibt einfach stehen wo sie zuerst
-    // (oder gar nicht) positioniert wurde
+    // Lesemaske folgt dem Finger
+
     document.addEventListener('touchmove', function(e){
       if(!state.lesemaske || istImWidget(e.target)) return;
       if(e.touches && e.touches[0]) positioniereMaske(e.touches[0].clientY);
@@ -254,7 +251,7 @@
   function fokusZiele(){
     return Array.prototype.filter.call(panel.querySelectorAll('button,[tabindex="0"]'), function(el){ return el.offsetParent !== null; });
   }
-  // fokus=true: Fokus wandert mit (oeffnen -> ins Panel, schliessen -> zurueck zum Knopf)
+  // Fokus wandert mit: öffnen ins Fenster, schließen zurück zum Knopf
   function panelToggle(offen, fokus){
     var war = panel.classList.contains('pxa-offen');
     panel.classList.toggle('pxa-offen', offen);
@@ -372,9 +369,8 @@
     if(state.kontrast === 2) html.classList.add('pxa-kontrast-hell');
 
     if(!state.lesemaske) entferneMaske();
-    // beim Einschalten sofort in der Bildschirmmitte zeigen, nicht erst
-    // warten bis sich Maus/Finger bewegt (auf Handy kommt sonst evtl. nie
-    // ein erstes mousemove und die Maske haengt ganz oben / gar nicht)
+    // Lesemaske sofort in der Mitte zeigen
+
     else if(!document.querySelector('.pxa-maske-band')) positioniereMaske(window.innerHeight/2);
 
     struktur(!!state.struktur);
@@ -411,11 +407,8 @@
     });
   }
 
-  // erst hier starten - alle Variablen/Funktionen sind jetzt initialisiert
-  // schutz gegen doppelten start: bei defer-Skripten ist readyState beim
-  // Ausfuehren oft schon nicht mehr 'loading', ABER DOMContentLoaded feuert
-  // gleich danach trotzdem noch - ohne diese Sperre wuerde anhaengen() (und
-  // damit verdrahten()) zweimal laufen und jeder Klick doppelt zaehlen
+  // erst starten, wenn alles bereit ist, und nur einmal
+
   var gestartet = false;
   function starteEinmal(){
     if(gestartet) return;

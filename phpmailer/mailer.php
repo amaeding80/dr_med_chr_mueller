@@ -36,7 +36,7 @@ class Mailer {
         );
         if (!$this->sock) return false;
 
-        $this->read(); // Greeting
+        $this->read(); // Begruessung
         $this->cmd('EHLO localhost');
         $this->cmd('AUTH LOGIN');
         $this->cmd(base64_encode($this->user));
@@ -52,7 +52,7 @@ class Mailer {
         }
         $this->cmd('DATA');
 
-        // Header
+        // Kopfzeilen
         $toStr   = implode(', ', $toArr);
         $subjB64 = '=?UTF-8?B?' . base64_encode($m['subject']) . '?=';
         // From-Name: Umlaute ersetzen damit kein Encoding nötig ist

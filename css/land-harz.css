@@ -1,4 +1,4 @@
-/* Buttons sollen die Schrift erben */
+/* Schrift der Knöpfe erben */
 button,
 input,
 select,
@@ -6,13 +6,13 @@ textarea {
   font-family: inherit;
 }
 
-/* Hero: zweite Zeile immer Terracotta */
+/* Zweite Titelzeile in Terracotta */
 .hero-title-main em {
   color: var(--terracotta) !important;
   font-style: normal;
 }
 
-/* Hero-Foto (Desktop/Tablet) */
+/* Foto im Einstieg */
 .hero-portrait-col.foto-spalte {
   display: none;
 }
@@ -63,7 +63,7 @@ textarea {
   }
 }
 
-/* Tablet hoch: Kachel klebte am linken Rand – an den Container angleichen */
+/* Tablet hoch: Kachel am Container ausrichten */
 @media (min-width: 680px) and (max-width: 1024px) and (orientation: portrait) {
   .hero .slot-card {
     margin-left: 28px;
@@ -71,7 +71,7 @@ textarea {
   }
 }
 
-/* Handy hoch: etwas mehr Luft ueber der H1 (Header ist fixed, 52px) */
+/* Handy hoch: mehr Luft ueber der Ueberschrift */
 @media (max-width: 679px) and (orientation: portrait) {
   .hero {
     padding-top: 76px !important;
@@ -146,7 +146,7 @@ html:not(.js) .service-item .service-toggle-icon {
   color: var(--olive-haupt);
 }
 .akk-btn[aria-expanded='true'] .akk-zeichen::before {
-  content: '–';
+  content: '-';
 }
 html:not(.js) .akk-zeichen {
   display: none;
@@ -438,7 +438,7 @@ html:not(.js) .akk-zeichen {
   }
 }
 
-/* Handy quer: Leiste einzeilig + Hilfe-Button rechts daneben */
+/* Handy quer: Leiste einzeilig, Hilfe-Knopf daneben */
 @media (orientation: landscape) and (max-height: 500px) {
   .mobile-bottom-bar {
     bottom: 8px !important;
@@ -508,7 +508,7 @@ html:not(.js) .akk-zeichen {
   flex-direction: column;
 }
 
-/* Handy: nichts unter 13px (ausser Footer-Kleingedrucktes) */
+/* Handy: nichts unter 13px, außer Fußzeile */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   .brand-mark span,
   .leistungs-label-mob,
@@ -640,7 +640,7 @@ html:not(.js) .akk-zeichen {
   }
 }
 
-/* Bilder von Dr. Mueller: Sandrahmen wie beim Hero-Foto */
+/* Bilder von Dr. Müller: Sandrahmen wie beim Einstiegsfoto */
 .bild-rahmen {
   background: #f2ece4;
   padding: 6px;
@@ -835,7 +835,7 @@ html:not(.js) .akk-zeichen {
   max-width: 360px;
 }
 
-/* Unterseiten Desktop: Inhalt rechts neben der festen Termin-Karte */
+/* Unterseiten: Inhalt neben der Terminkarte */
 @media (min-width: 1025px) {
   body:has(#pc-termin-card) .container:not(header .container) {
     padding-left: max(28px, calc(256px - max(0px, (100vw - 1220px) / 2)));
@@ -1142,7 +1142,7 @@ html:not(.js) .akk-zeichen {
     padding: 24px;
   }
 }
-/* Tablet (ab 680px, nicht Handy quer): Raster statt Wisch-Karussell */
+/* Tablet: Raster statt Wisch-Reihe */
 @media (min-width: 680px) and (max-width: 1024px) and (min-height: 501px) {
   .digital-journal .journal-grid {
     display: grid;
@@ -1363,7 +1363,7 @@ html:not(.js) .akk-zeichen {
   min-width: 0;
 }
 
-/* Mobil: Bild + Text sinnvoll anordnen (statt stumpf untereinander) */
+/* Handy: Bild und Text anordnen */
 /* Leistungen (Startseite): kleines Bild rechts, Text fliesst daneben */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   .service-body:not([hidden]) {
@@ -1811,7 +1811,7 @@ html:not(.js) .akk-zeichen {
   }
 }
 
-/* Tablet: fuenf Kacheln als 3 + 2 statt 2 + 2 + 1 */
+/* Tablet: fuenf Kacheln als 3 plus 2 */
 @media (min-width: 680px) and (max-width: 1024px) and (min-height: 501px) {
   .mess-liste {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1824,13 +1824,13 @@ html:not(.js) .akk-zeichen {
   }
 }
 
-/* Tablet hoch: Termin-Kachel im Hero ueber volle Breite */
+/* Tablet hoch: Terminkachel volle Breite */
 @media (min-width: 680px) and (max-width: 1024px) and (orientation: portrait) {
   .hero .slot-card {
     max-width: none;
   }
 }
-/* Tablet quer: Termin-Kachel im Hero mit Abstand zum Hilfe-Button rechts */
+/* Tablet quer: Abstand zum Hilfe-Knopf */
 @media (min-width: 768px) and (max-width: 1399px) and (min-height: 501px) and (orientation: landscape) {
   .hero .slot-card {
     right: max(calc(var(--fr) + 16px), calc(88px + env(safe-area-inset-right, 0px)));
@@ -1876,7 +1876,7 @@ html:not(.js) .akk-zeichen {
   flex-shrink: 0;
 }
 
-/* Footer bei kurzen Seiten unten am Bildschirm */
+/* Fußzeile bei kurzen Seiten unten */
 body {
   min-height: 100vh;
   min-height: 100svh;
@@ -1895,7 +1895,7 @@ body > footer {
   width: 100%;
 }
 
-/* Harz-Zeile im Hero: am Handy die kurze Fassung */
+/* Harz-Zeile im Einstieg: am Handy die kurze Fassung */
 .hero-harz-kurz {
   display: none;
 }
@@ -2319,7 +2319,7 @@ body {
   }
 }
 
-/* Instagram ohne Kacheln: ruhiger Block mit Text und Knopf (Raster per Schalter instaRaster) */
+/* Instagram ohne Kacheln */
 .insta-sec.ohne-raster {
   padding: 56px 0 !important;
 }
@@ -2400,7 +2400,7 @@ body {
   }
 }
 
-/* Terminkasten ohne Nummer: auf dem Tablet nicht als leere breite Leiste */
+/* Terminkasten ohne Nummer auf dem Tablet */
 @media (min-width: 680px) and (max-width: 1024px) and (orientation: portrait) {
   .hero .slot-card.nur-ort {
     width: 340px;

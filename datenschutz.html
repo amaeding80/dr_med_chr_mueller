@@ -453,14 +453,14 @@
       }
     }
 
-    /* Interner Querverweis — Textlink + Pfeil, kein Blob/Pill */
-    /* Verwandte Seiten — Querverweise */
+    /* Interner Querverweis */
+    /* Verwandte Seiten */
 
     @media (max-width: 1024px) and (orientation: portrait) {
       /* Termin- und Standorte-Kachel im Hochformat weg */
     }
     @media (max-width: 1024px) {
-      /* Demo-Buttons nie auf Mobile/Tablet */
+      /* Demo-Knöpfe auf Handy und Tablet aus */
       #demo-buttons-wrap {
         display: none !important;
       }
@@ -499,7 +499,7 @@
       }
     }
 
-    /* Mobile Bottom Bar (nur Smartphone Hochformat) */
+    /* Untere Leiste auf dem Handy */
     .mobile-bottom-bar {
       display: none;
     }
@@ -570,7 +570,7 @@
       display: none !important;
     }
 
-    /* PC-Desktop Termin-Kachel (links, immer sichtbar) */
+    /* Terminkachel am Rechner */
     .pc-termin-card {
       display: none;
       position: fixed;
@@ -693,18 +693,18 @@
 <nav class="mob-menu" id="mob-menu" aria-hidden="true">
   <div class="mob-menu-head">
     <span style="font-family:var(--font-serif);font-size:1.1rem;color:var(--olive-haupt);">Land Harz Praxis</span>
-    <button class="mob-close" onclick="toggleMobMenu()">&#10005;</button>
+    <button class="mob-close" onclick="toggleMobMenu()">x</button>
   </div>
   <div class="mob-status-row">
     <div class="mob-standort-zeile">
       <span class="mob-sdot" id="mob-dot-wn"></span>
       <span class="mob-sort">Wernigerode</span>
-      <span class="mob-szeit" id="mob-zeit-wn">—</span>
+      <span class="mob-szeit" id="mob-zeit-wn">-</span>
     </div>
     <div class="mob-standort-zeile">
       <span class="mob-sdot" id="mob-dot-hd"></span>
       <span class="mob-sort">Heudeber</span>
-      <span class="mob-szeit" id="mob-zeit-hd">—</span>
+      <span class="mob-szeit" id="mob-zeit-hd">-</span>
     </div>
   </div>
   <ul class="mob-links">
@@ -782,19 +782,19 @@
   </div>
 </footer>
 
-<!-- PC-DESKTOP TERMIN-KACHEL (links, immer sichtbar) -->
+<!-- Terminkachel am Rechner -->
 <div class="pc-termin-card" id="pc-termin-card">
   <span class="ptc-label">Termin vereinbaren</span>
   <a href="index.html#empfang" class="ptc-row" aria-label="Termin Wernigerode buchen" data-termin="wn">
-    <span>Wernigerode</span><span class="ptc-arrow">→</span>
+    <span>Wernigerode</span><span class="ptc-arrow">&gt;</span>
   </a>
   <div class="ptc-divider"></div>
   <a href="index.html#empfang" class="ptc-row" aria-label="Termin Heudeber buchen" data-termin="hd">
-    <span>Heudeber</span><span class="ptc-arrow">→</span>
+    <span>Heudeber</span><span class="ptc-arrow">&gt;</span>
   </a>
 </div>
 
-<!-- Mobile Bottom Bar -->
+<!-- Untere Leiste -->
 <div class="mobile-bottom-bar">
   <a class="bar-loc-btn" href="index.html#empfang" data-termin="wn">
     <span class="terracotta-dot"></span>
@@ -813,7 +813,7 @@
   </a>
 </div>
 <script>
-  // Bottom Bar: bei Footer ausblenden
+  // Untere Leiste an der Fußzeile ausblenden
   (function() {
     var bar = document.querySelector('.mobile-bottom-bar');
     var footer = document.querySelector('footer');
@@ -851,7 +851,7 @@
     var now=new Date();
     if(istFeiertag(now)){return {offen:false,text:'Heute geschlossen (Feiertag)'};}
     var wd=now.getDay();
-    if(wd===0||wd===6){return {offen:false,text:'Wochenende – geschlossen'};}
+    if(wd===0||wd===6){return {offen:false,text:'Wochenende - geschlossen'};}
     var h=now.getHours(),min=now.getMinutes(),t=h*60+min;
     var eintrag=oz[wd-1];
     if(!eintrag){return {offen:false,text:'Heute keine Sprechstunde'};}

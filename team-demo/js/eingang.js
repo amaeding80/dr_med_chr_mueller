@@ -28,6 +28,6 @@ WEB.forEach(function (e) {
     typ: e.art === 'rezept' ? 'Rezept' : 'Rückruf', an: e.art === 'rezept' ? 'sl' : 'kb',
     name: k.name || ((k.vorname || '') + ' ' + (k.nachname || '')).trim(),
     text: e.art === 'rezept' ? (e.medikamente || []).join('; ') + (k.telefon ? ' · Tel. ' + k.telefon : '')
-      : (e.anliegen ? e.anliegen + ' · ' : '') + 'Tel. ' + (k.telefon || '–')
+      : (e.anliegen ? e.anliegen + ' · ' : '') + 'Tel. ' + (k.telefon || '-')
   });
 });

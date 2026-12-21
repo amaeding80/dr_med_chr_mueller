@@ -38,8 +38,8 @@
   }
 
   // Gebuchten Termin an T2med übergeben.
-  // Hinweis: Echte Termin-Endpunkte sind bei T2med noch nicht da (geplant 2027).
-  // Die Funktion steht schon, damit sie später nur noch an die API gehängt wird.
+  // Echte Termin-Endpunkte sind bei T2med noch nicht da.
+  // Später an die API hängen.
   function terminAnT2med(termin) {
     if (!bereit()) return Promise.resolve({ ok: true, vorschau: true });
     return ruf('/termin/anlegen', termin);

@@ -16,7 +16,7 @@ var PRAXIS_DATEN = {
   },
 
   // Telefonsprechstunde: Zeiten fehlen noch. Gleiches Format wie oben eintragen,
-  // z. B. wn: { 1: [[480, 540]] } – dann erscheint der Anruf-Knopf nur in dieser Zeit.
+  // z. B. wn: { 1: [[480, 540]] } - dann erscheint der Anruf-Knopf nur in dieser Zeit.
   // Leer = nur Rückruf-Bitte.
   telefonsprechstunde: {
     wn: {},
