@@ -160,7 +160,7 @@ html:not(.js) .akk-zeichen {
   padding-bottom: 0;
 }
 
-/* Handy: Fliesstext mind. 17px */
+/* Handy: Fliesstext mind. 17px, damit man ihn auch ohne Brille lesen kann */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
   body {
     font-size: 1.0625rem;
