@@ -7,7 +7,7 @@
   // Vorerst aus, evtl. später über T2med. Wieder einschalten: true setzen.
   var FUNKTIONEN = { link: false, au: false }; // au: Krankmeldung online (laut Dr. Müller raus)
 
-  // Schalter aus js/land-harz.js, mit sicherem Fallback
+  // Schalter aus js/land-harz.js
   function kanalEinstellung() {
     var p = (window.PRAXIS && PRAXIS.patmed) ? PRAXIS.patmed : {};
     return { kanal: p.kanal !== false, portal: !!p.portal };
@@ -15,7 +15,7 @@
   function patmedHinweis(verbunden) {
     return verbunden
       ? '<p class="t-patmed da">Mit PatMed verbunden</p>'
-      : '<p class="t-patmed fehlt">Noch nicht mit PatMed verbunden – QR-Code beim nächsten Besuch mitgeben</p>';
+      : '<p class="t-patmed fehlt">Noch nicht mit PatMed verbunden - QR-Code beim nächsten Besuch mitgeben</p>';
   }
   function stammVon(id) {
     return finde(BESTAND, id) || finde(BOEGEN, id) || finde(OHNE_BOGEN, id) || finde(ANFRAGEN, id);
@@ -34,7 +34,7 @@
     var html = '<div class="antwort-wege"><p class="ueberzeile">Antwort an den Patienten</p>';
     html += verbunden
       ? '<p class="patmed-stand">Mit PatMed verbunden. Dokumente landen in der T2med-Akte.</p>'
-      : '<p class="patmed-warnung">Noch nicht mit PatMed verbunden – QR-Code beim nächsten Besuch mitgeben.</p>';
+      : '<p class="patmed-warnung">Noch nicht mit PatMed verbunden - QR-Code beim nächsten Besuch mitgeben.</p>';
     if (!verbunden) {
       html += '<button type="button" class="btn btn-leise" data-aktion="patmed-an" data-id="' + id + '">PatMed jetzt verbunden (Demo: QR übergeben)</button>';
     }
@@ -108,7 +108,7 @@
   function eingangKey(a) { var m = a.eingang.split(/[. ]+/); return m[1] + m[0] + m[2]; }
   function nachEingang(a, b) { return eingangKey(a) < eingangKey(b) ? -1 : 1; }
 
-  function person(id) { return TEAM.filter(function (t) { return t.id === id; })[0] || { kurz: '–' }; }
+  function person(id) { return TEAM.filter(function (t) { return t.id === id; })[0] || { kurz: '-' }; }
   function finde(liste, id) { return liste.filter(function (x) { return x.id == id; })[0]; }
 
   function speichern() {
@@ -141,20 +141,20 @@
   // Fortschritt: Bogen fehlt, Link gesendet, Link geöffnet, Bogen da
   function stufe(o) { return bogenDa(o) ? 4 : o.geoeffnet ? 3 : o.gesendet ? 2 : 1; }
   function punkte(o) {
-    var s = stufe(o), n = ['Bogen fehlt', 'Link gesendet', 'Link geöffnet', 'Bogen da ✓'], h = '';
+    var s = stufe(o), n = ['Bogen fehlt', 'Link gesendet', 'Link geöffnet', 'Bogen da'], h = '';
     for (var i = 1; i <= 4; i++) h += '<span class="' + (i <= s ? 'an' : '') + '"></span>';
-    return '<div class="schritte-punkte" title="' + n.join(' → ') + '">' + h + '</div>' +
+    return '<div class="schritte-punkte" title="' + n.join(' / ') + '">' + h + '</div>' +
       '<div class="schritt-text">Schritt ' + s + ' von 4: ' + n[s - 1] + '</div>';
   }
 
   function fehltKarte(o) {
     var status, knopf = '', extra = '', s = stufe(o), cls = '';
     if (s === 4) {
-      status = '<span class="marke-status m-da">Bogen da ✓</span>';
-      extra = '<p>Fertig – nichts mehr zu tun.</p>'; cls = ' fertig';
+      status = '<span class="marke-status m-da">Bogen da</span>';
+      extra = '<p>Fertig - nichts mehr zu tun.</p>'; cls = ' fertig';
     } else if (o.geklaert) {
-      status = '<span class="marke-status m-erledigt">Vor Ort geklärt ✓</span>';
-      extra = '<p>Fertig – nichts mehr zu tun.</p>'; cls = ' fertig';
+      status = '<span class="marke-status m-erledigt">Vor Ort geklärt</span>';
+      extra = '<p>Fertig - nichts mehr zu tun.</p>'; cls = ' fertig';
     } else if (s === 3) {
       status = '<span class="marke-status m-arbeit">Link geöffnet ' + o.geoeffnet + '</span>';
       extra = '<p><b>Vor Ort fragen:</b> Bogen schon ausgefüllt?</p>';
@@ -203,25 +203,25 @@
     var status = '', knopf = '', klick = '', o = t.o, w = t.web;
     if (w) {
       klick = ' data-aktion="details" data-id="' + t.id + '"';
-      if (w.patient === 'neu' && w.anamnese && w.anamnese.status === 'vorhanden') status = '<span class="lbl l-gruen">✓ Bogen da</span>';
+      if (w.patient === 'neu' && w.anamnese && w.anamnese.status === 'vorhanden') status = '<span class="lbl l-gruen">Bogen da</span>';
       else if (w.patient === 'neu') {
-        status = '<span class="lbl l-amber">Bogen fehlt – ' + (w.anamnese && w.anamnese.weg === 'praxis' ? 'vor Ort ausfüllen' : 'folgt') + '</span>';
+        status = '<span class="lbl l-amber">Bogen fehlt - ' + (w.anamnese && w.anamnese.weg === 'praxis' ? 'vor Ort ausfüllen' : 'folgt') + '</span>';
         knopf = '<button class="btn btn-klein" data-aktion="web-bogen" data-id="' + t.id + '">Erledigt</button>';
       }
     }
-    else if (t.bogen) { status = '<span class="lbl l-gruen">✓ Bogen da</span>'; klick = ' data-aktion="details" data-id="' + t.id + '"'; }
+    else if (t.bogen) { status = '<span class="lbl l-gruen">Bogen da</span>'; klick = ' data-aktion="details" data-id="' + t.id + '"'; }
     else if (o && !FUNKTIONEN.link) {
-      if (o.geklaert) status = '<span class="lbl l-gruen">✓ Vor Ort ausgefüllt</span>';
+      if (o.geklaert) status = '<span class="lbl l-gruen">Vor Ort ausgefüllt</span>';
       else {
-        status = '<span class="lbl l-amber">Bogen fehlt – vor Ort ausfüllen</span>';
+        status = '<span class="lbl l-amber">Bogen fehlt - vor Ort ausfüllen</span>';
         knopf = '<button class="btn btn-klein" data-aktion="geklaert" data-id="' + o.id + '">Erledigt</button>';
       }
     }
     else if (o) {
       klick = ' data-aktion="termin" data-id="' + o.id + '"';
-      if (o.geklaert) status = '<span class="lbl l-gruen">✓ Vor Ort geklärt</span>';
+      if (o.geklaert) status = '<span class="lbl l-gruen">Vor Ort geklärt</span>';
       else if (o.geoeffnet) {
-        status = '<span class="lbl l-amber">Link geöffnet – vor Ort fragen</span>';
+        status = '<span class="lbl l-amber">Link geöffnet - vor Ort fragen</span>';
         knopf = '<button class="btn btn-klein" data-aktion="geklaert" data-id="' + o.id + '">Geklärt</button>';
       } else if (o.gesendet) {
         status = '<span class="lbl l-grau">Link nicht geöffnet</span>';
@@ -243,7 +243,7 @@
       '<span class="ort-zeichen ort-' + ort + '">' + STANDORTE[ort] + '</span> ' +
       t.name + (t.art === 'neu' ? ' <span class="marke-art a-neu">Neu</span>' : '') + (t.akut ? ' <span class="marke-art a-akut">Akut</span>' : '') + '</div>' +
       '<p class="t-info">' + (t.grund ? t.grund : '') + (w ? (t.grund ? ' · ' : '') + '<span class="marke-art a-web">Web</span>' : '') + '</p>' +
-      '<p class="t-hinweis">' + (t.hinweis || '–') + '</p>' + bogenHtml + patmedHinweis(!!t.patmed) + (status && status.indexOf('Bogen') < 0 && status.indexOf('Vor Ort') < 0 ? status : '') + '</div>' +
+      '<p class="t-hinweis">' + (t.hinweis || '-') + '</p>' + bogenHtml + patmedHinweis(!!t.patmed) + (status && status.indexOf('Bogen') < 0 && status.indexOf('Vor Ort') < 0 ? status : '') + '</div>' +
       (knopf ? '<div class="t-knopf">' + knopf + '</div>' : '') + '</li>';
   }
 
@@ -268,7 +268,7 @@
       if (e.art !== 'termin') return;
       var k = e.kontakt || {};
       l.push({ art: e.patient, id: e.id, web: e, name: ((k.vorname || '') + ' ' + (k.nachname || '')).trim() || 'Ohne Namen',
-        datum: (e.termin && e.termin.datum) || HEUTE, zeit: (e.termin && e.termin.zeit) || '–',
+        datum: (e.termin && e.termin.datum) || HEUTE, zeit: (e.termin && e.termin.zeit) || '-',
         hinweis: e.hinweis || '', standort: e.standort || 'wn', grund: e.grundText || '',
         patmed: e.patmed, kasseArt: e.kasseArt, antwortweg: e.antwortweg });
     });
@@ -288,7 +288,7 @@
     if (vorort.length) teile.push('<a href="#" data-aktion="springen" data-id="' + vorort[0].o.id + '">' + vorort.length + (vorort.length === 1 ? ' Anamnesebogen fehlt' : ' Anamnesebögen fehlen') + '</a>');
     if (senden.length) teile.push('<a href="#" data-aktion="springen" data-id="' + senden[0].o.id + '">' + senden.length + ' Link senden</a>');
     if (fragen.length) teile.push('<a href="#" data-aktion="springen" data-id="' + fragen[0].o.id + '">' + fragen.length + ' vor Ort fragen</a>');
-    $('#heuteZuTun').innerHTML = teile.length ? 'Heute zu tun: ' + teile.join(', ') : '✓ Heute alles erledigt';
+    $('#heuteZuTun').innerHTML = teile.length ? 'Heute zu tun: ' + teile.join(', ') : 'Heute alles erledigt';
 
     liste.forEach(function (t) {
       var d = tag(t.datum);
@@ -324,7 +324,7 @@
     var w = t.web, k = (w && w.kontakt) || {}, an = w && w.anamnese;
     var bogen = t.art !== 'neu' ? 'nicht nötig (Bestandspatient)' :
       (t.bogen || (an && an.status === 'vorhanden') || (t.o && t.o.geklaert)) ? 'vorhanden' :
-      'fehlt' + (an && an.weg === 'praxis' ? ' – wird vor Ort ausgefüllt' : '');
+      'fehlt' + (an && an.weg === 'praxis' ? ' - wird vor Ort ausgefüllt' : '');
     var kurz = an && an.kurz && (an.kurz.allergien || an.kurz.medikamente || (an.kurz.vorerkrankungen || []).length) ?
       '<small>Kurz vorab: ' + [an.kurz.allergien && 'Allergien: ' + an.kurz.allergien, (an.kurz.vorerkrankungen || []).length && 'Vorerkrankungen: ' + an.kurz.vorerkrankungen.join(', '), an.kurz.medikamente && 'Medikamente: ' + an.kurz.medikamente].filter(Boolean).join(' · ') + '</small>' : '';
     var grund = t.grund + (w && w.grund === 'ernaehrung' && w.ernaehrung ? ' · Beratungsgespräch ' + (w.ernaehrung.form === 'video' ? 'per Video' : 'vor Ort') + (w.ernaehrung.thema ? ' · ' + w.ernaehrung.thema : '') : '');
@@ -332,8 +332,8 @@
       ['Patient', t.art === 'neu' ? 'Neupatient' : 'Bestandspatient'],
       ['Standort', STANDORTE[t.standort || 'wn']],
       ['Besuchsgrund', grund],
-      ['Hinweis', (t.hinweis || '–') + (k.telefon ? '<small>Tel. ' + k.telefon + (k.geb ? ' · geb. ' + k.geb : '') + (k.email ? ' · ' + k.email : '') + '</small>' : '')],
-      ['Datenschutz', w && w.datenschutz && w.datenschutz.ok ? '✓ bestätigt ' + webZeit(w.datenschutz.zeit) : '✓ bestätigt bei der Buchung'],
+      ['Hinweis', (t.hinweis || '-') + (k.telefon ? '<small>Tel. ' + k.telefon + (k.geb ? ' · geb. ' + k.geb : '') + (k.email ? ' · ' + k.email : '') + '</small>' : '')],
+      ['Datenschutz', w && w.datenschutz && w.datenschutz.ok ? 'bestätigt ' + webZeit(w.datenschutz.zeit) : 'bestätigt bei der Buchung'],
       ['Termin', tagText(t.datum) + ', ' + t.zeit + ' Uhr' + (w ? '<small>' + (w.termin && w.termin.quelle === 't2med' ? 'aus T2med' : 'Vorschau, noch nicht in T2med') + '</small>' : '')],
       ['Anamnesebogen', bogen + kurz]
     ];
@@ -521,7 +521,7 @@
     if (!FUNKTIONEN.link && (akt === 'senden' || akt === 'oeffnen' || akt === 'eingang')) return;
     if (akt === 'senden') { o = finde(OHNE_BOGEN, id); o.gesendet = uhr(); o.geoeffnet = null; melden('Link an ' + o.name + ' gesendet (Demo)'); }
     if (akt === 'eingang') { o = finde(OHNE_BOGEN, id); o.eingegangen = true; blattZu();
-      BOEGEN.push({ id: 'b' + o.id, name: o.name, geb: '–', datum: o.datum, zeit: o.zeit, eingang: uhr(), kasse: '–', grund: o.hinweis || '–',
+      BOEGEN.push({ id: 'b' + o.id, name: o.name, geb: '-', datum: o.datum, zeit: o.zeit, eingang: uhr(), kasse: '-', grund: o.hinweis || '-',
         medikamente: 'keine', allergien: 'keine', vorerkrankungen: 'keine', gelesen: false });
       melden('Bogen von ' + o.name + ' ist da (Demo)'); }
     if (akt === 'oeffnen') { o = finde(OHNE_BOGEN, id); o.geoeffnet = uhr(); blattZu(); melden(o.name + ' hat den Link geöffnet (Demo)'); }
@@ -530,8 +530,8 @@
     if (akt === 'neu-speichern') {
       var name = $('#nName').value.trim();
       if (!name) { $('#nName').focus(); return; }
-      OHNE_BOGEN.push({ id: 'o' + Date.now(), name: name, datum: $('#nDatum').value || HEUTE, zeit: $('#nZeit').value || '–',
-        kontakt: $('#nKontakt') ? $('#nKontakt').value : '–', hinweis: $('#nHinweis').value, gesendet: null, geoeffnet: null });
+      OHNE_BOGEN.push({ id: 'o' + Date.now(), name: name, datum: $('#nDatum').value || HEUTE, zeit: $('#nZeit').value || '-',
+        kontakt: $('#nKontakt') ? $('#nKontakt').value : '-', hinweis: $('#nHinweis').value, gesendet: null, geoeffnet: null });
       blattZu(); melden(name + ' eingetragen');
     }
 

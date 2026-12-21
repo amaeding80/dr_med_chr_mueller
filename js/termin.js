@@ -1,4 +1,4 @@
-// Land Harz Praxis – Online-Termin, Rezept, Rückruf, Videosprechstunde
+// Online-Termin, Rezept, Rückruf, Videosprechstunde
 // Ablauf Termin: Anliegen > Mitbringen > Patient > Standort > Vorab-Angaben > Datenschutz > Termin > Anamnesebogen
 // Einstellungen: js/land-harz.js (PRAXIS) und js/praxis-daten.js (Zeiten)
 // Alles, was bei der Praxis ankommt, ist ein "Eingang" (siehe senden). Das Praxis-Dashboard liest genau dieses Format.
@@ -45,7 +45,7 @@
   function datumText(isoStr) { var d = new Date(isoStr + 'T12:00'); return TAGE[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
   function zeitenText(z) {
     var out = [];
-    for (var t = 1; t <= 5; t++) if (z && z[t]) out.push(TAGE[t].slice(0, 2) + ' ' + z[t].map(function (b) { return hhmm(b[0]) + '–' + hhmm(b[1]); }).join(', '));
+    for (var t = 1; t <= 5; t++) if (z && z[t]) out.push(TAGE[t].slice(0, 2) + ' ' + z[t].map(function (b) { return hhmm(b[0]) + '-' + hhmm(b[1]); }).join(', '));
     return out.join(' · ');
   }
   function jetztIn(z) {
@@ -82,14 +82,14 @@
     dlg.className = 'tb-overlay'; dlg.hidden = true;
     dlg.innerHTML = '<div class="tb-box" role="dialog" aria-modal="true" aria-labelledby="tb-titel">' +
       '<div class="tb-kopf"><div><p class="tb-ueber" id="tb-ueber"></p><h2 class="tb-titel" id="tb-titel" tabindex="-1"></h2></div>' +
-      '<button type="button" class="tb-x" aria-label="Fenster schließen">&times;</button></div>' +
+      '<button type="button" class="tb-x" aria-label="Fenster schließen">x</button></div>' +
       '<div class="tb-fortschritt" id="tb-fortschritt" aria-hidden="true"></div>' +
       '<div class="tb-inhalt" id="tb-inhalt"></div><div class="tb-fuss" id="tb-fuss"></div></div>';
     document.body.appendChild(dlg);
     dlgBox = dlg.querySelector('.tb-box'); dlgInhalt = dlg.querySelector('#tb-inhalt'); dlgFuss = dlg.querySelector('#tb-fuss');
     dlg.querySelector('.tb-x').addEventListener('click', zu);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) zu(); });
-    // capture: vor den alten Esc-Handlern der Seite, die sonst nach oben scrollen
+    // vor den alten Esc-Handlern der Seite
     window.addEventListener('keydown', function (e) {
       if (dlg.hidden) return;
       if (e.key === 'Escape') { e.stopPropagation(); zu(); return; }
@@ -254,7 +254,7 @@
     kopf('Patient');
     dlgInhalt.innerHTML = wahlKarten('tb-patient', [
       { id: 'bestand', titel: 'Ja, ich bin Patientin / Patient der Praxis', text: 'Bestandspatient' },
-      { id: 'neu', titel: 'Nein, ich komme zum ersten Mal', text: 'Neupatient – wir nehmen neue Patientinnen und Patienten auf' }
+      { id: 'neu', titel: 'Nein, ich komme zum ersten Mal', text: 'Neupatient - wir nehmen neue Patientinnen und Patienten auf' }
     ], T.patient);
     fuss(sMitbringen, 'Weiter', function () {
       T.patient = wert('tb-patient');

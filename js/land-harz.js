@@ -1,4 +1,4 @@
-// Land Harz Praxis – kleine Helfer (Akkordeons usw.)
+// Kleine Helfer für alle Seiten
 // laeuft auf allen Seiten, macht nur was, wenn die Elemente da sind
 
 // Schalter Terminbuchung
@@ -6,7 +6,7 @@
 // api bleibt leer, bis der Vertrag steht. Ohne api und aktiv geht nichts nach außen.
 var PRAXIS = {
   t2med: { aktiv: false, link: '', api: '' },
-  beispielTermine: false,   // true = Beispielzeiten in der Slot-Karte zeigen
+  beispielTermine: false,   // true = Beispielzeiten in der Terminkarte zeigen
   anamneseLang: false,      // true = Raucher, Anliegen und Unterschrift im Anamnesebogen wieder zeigen
 
   // Online-Termin (js/termin.js)
@@ -24,7 +24,7 @@ var PRAXIS = {
 
   // alter Schalter, bleibt stehen. Wenn video.url leer ist, wird patmed.link genutzt
   // kanal: im Dashboard PatMed als ersten Antwortweg nutzen
-  // portal: eigenes Download-Portal im Dashboard wieder zeigen (sonst aus)
+  // portal: Download-Portal im Dashboard wieder zeigen
   patmed: { link: '', kanal: true, portal: false },
 
   // Rezept und Rückruf: endpunkt eintragen (https), sonst nur Vorschau. Nie per E-Mail.
@@ -33,7 +33,7 @@ var PRAXIS = {
 
   // Schalter: Funktionen ausblenden statt löschen (true = wieder sichtbar)
   funktionen: {
-    au: false,            // Krankmeldung/Folge-AU online – laut Dr. Müller raus, stattdessen Videosprechstunde
+    au: false,            // Krankmeldung online aus, stattdessen Videosprechstunde
     terminAlt: false,     // alter Termin-Ablauf statt js/termin.js
     demoKnoepfe: false,   // schwebende Demo-Knöpfe (Bestandspatient/Neupatient) für den alten Ablauf
     whatsapp: false       // vorerst kein WhatsApp
@@ -95,7 +95,7 @@ function toggleService(el) {
 
 document.addEventListener('DOMContentLoaded', initAkk);
 
-// Instagram – nur HIER Name eintragen und freischalten
+// Instagram: Name eintragen und freischalten
 var instaName = 'nutridoccheck';
 var instaAktiv = true; // false = Folgen-Knopf wieder aus
 var instaRaster = false; // true = Kachel-Raster mit Bildern wieder zeigen (erst mit echten Bildern)
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Wisch-Reihen (Handy): Hinweis-Knopf unter jeder Reihe, verbunden ueber aria-controls
-// "Wischen →" blaettert eine Karte weiter, an der letzten Karte "← Zurück" = zur ersten Karte
+// Wischen blättert weiter, am Ende zurück zur ersten Karte
 function initWischKnopf(knopf) {
   var reihe = document.getElementById(knopf.getAttribute('aria-controls'));
   if (!reihe) return;
@@ -132,7 +132,7 @@ function initWischKnopf(knopf) {
     var ende = rollbar && reihe.scrollLeft + reihe.clientWidth >= reihe.scrollWidth - 10;
     if (ende === amEnde) return;
     amEnde = ende;
-    knopf.textContent = ende ? '← Zurück' : 'Wischen →';
+    knopf.textContent = ende ? 'Zurück' : 'Wischen';
     knopf.setAttribute('aria-label', ende ? 'Zurück zur ersten Karte' : 'Weiter zur nächsten Karte');
   }
   var tick = false;
@@ -156,7 +156,7 @@ function initWischKnopf(knopf) {
 function initWischKnoepfe() { document.querySelectorAll('[data-wisch-knopf]').forEach(initWischKnopf); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWischKnoepfe); else initWischKnoepfe();
 
-// Klasse fuer den Hilfe-Button: nur wenn die Demo-Knoepfe wirklich an sind
+// Hilfe-Knopf nur zeigen, wenn die Demo-Knöpfe an sind
 if (PRAXIS.funktionen.demoKnoepfe) document.documentElement.classList.add('demo-knoepfe-an');
 
 // Praxis-Kompass: nicht mehr kleben, bevor er den Digitalen Empfang ueberdeckt

@@ -17,7 +17,7 @@
       margin: 0;
       padding: 0;
     }
-    /* a11y: sichtbarer Tastatur-Fokus */
+    /* Sichtbarer Tastaturfokus */
     a:focus-visible,
     button:focus-visible,
     .btn-smart:focus-visible,
@@ -549,6 +549,15 @@
       margin-top: 1px;
       font-weight: 700;
     }
+    .vorteil-dot::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid var(--olive-haupt);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-top: -2px;
+    }
 
     footer {
       background: #ece8e0;
@@ -623,11 +632,11 @@
       }
     }
 
-    /* Interner Querverweis — Textlink + Pfeil, kein Blob/Pill */
-    /* Verwandte Seiten — Querverweise */
+    /* Interner Querverweis */
+    /* Verwandte Seiten */
 
-    /* Modal + Termin */
-    /* Modal: Hintergrund-Scroll sperren (iOS Safari Fix) */
+    /* Fenster und Termin */
+    /* Hintergrund beim Fenster sperren */
     body.modal-open {
       overflow: hidden !important;
       position: fixed !important;
@@ -677,7 +686,7 @@
     .btn-custom-dark::before {
       background: var(--olive-dark);
     }
-    /* Modal System */
+    /* Fenster */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -694,7 +703,7 @@
       display: flex;
     }
 
-    /* Mobile Bottom Bar (Unterseite) */
+    /* Untere Leiste */
     .mobile-bottom-bar {
       display: none;
     }
@@ -1398,13 +1407,13 @@
       }
     }
     @media (max-width: 1024px) {
-      /* Demo-Buttons nie auf Mobile/Tablet */
+      /* Demo-Knöpfe auf Handy und Tablet aus */
       #demo-buttons-wrap {
         display: none;
       }
     }
 
-    /* Themen-Swipe (Mobile Ernährungsmedizin) */
+    /* Themen wischen */
     .themen-desktop {
       display: block;
     }
@@ -1418,7 +1427,7 @@
       .themen-mobile-wrap {
         display: block;
         position: relative;
-        /* Hint immer sichtbar: Wrapper = Swipe + 36px für Hint */
+        /* Hinweis bleibt sichtbar */
       }
       .themen-swipe {
         display: flex;
@@ -1469,7 +1478,7 @@
         color: var(--text-muted);
         margin-bottom: 0;
       }
-      /* Wischen-Hint: immer sichtbar unter den Karten */
+      /* Wisch-Hinweis unter den Karten */
       .themen-hint {
         display: flex;
         align-items: center;
@@ -1553,7 +1562,7 @@
       }
     }
 
-    /* DESKTOP / TABLET (≥601px): beide Standorte nebeneinander im Modal */
+    /* Ab Tablet beide Standorte nebeneinander */
     @media (min-width: 601px) {
       #tm-s2 > .step-intro {
         display: none;
@@ -1598,7 +1607,7 @@
         margin-bottom: 4px;
       }
     }
-    /* Demo-Buttons: gedaempft, damit sie Inhalt nicht dauerhaft verdecken */
+    /* Demo-Knöpfe gedämpft */
     .demo-buttons-wrap {
       position: fixed;
       bottom: 20px;
@@ -1657,7 +1666,7 @@
       }
     }
 
-    /* a11y: Touch-Ziele Mobile mind. 44x44px */
+    /* Tippflächen auf dem Handy mindestens 44px */
     @media (max-width: 767px) {
       .standort-tab,
       .btn-smart,
@@ -1674,7 +1683,7 @@
       }
     }
 
-    /* PC-Desktop Termin-Kachel (links, immer sichtbar) */
+    /* Terminkachel am Rechner */
     .pc-termin-card {
       display: none;
       position: fixed;
@@ -1789,18 +1798,18 @@
 <nav class="mob-menu" id="mob-menu" aria-hidden="true">
   <div class="mob-menu-head">
     <span style="font-family:var(--font-serif);font-size:1.1rem;color:var(--olive-haupt);">Land Harz Praxis</span>
-    <button class="mob-close" onclick="toggleMobMenu()">&#10005;</button>
+    <button class="mob-close" onclick="toggleMobMenu()">x</button>
   </div>
   <div class="mob-status-row">
     <div class="mob-standort-zeile">
       <span class="mob-sdot" id="mob-dot-wn"></span>
       <span class="mob-sort">Wernigerode</span>
-      <span class="mob-szeit" id="mob-zeit-wn">—</span>
+      <span class="mob-szeit" id="mob-zeit-wn">-</span>
     </div>
     <div class="mob-standort-zeile">
       <span class="mob-sdot" id="mob-dot-hd"></span>
       <span class="mob-sort">Heudeber</span>
-      <span class="mob-szeit" id="mob-zeit-hd">—</span>
+      <span class="mob-szeit" id="mob-zeit-hd">-</span>
     </div>
   </div>
   <ul class="mob-links">
@@ -1824,7 +1833,7 @@
       </div>
       <span class="page-tag">Schwerpunkt Ernährungsmedizin</span>
       <h1>Ernährungsmedizin<br><em>ist Medizin.</em></h1>
-      <p class="lead">Ernährung beeinflusst zahlreiche Erkrankungen – gleichzeitig können Erkrankungen selbst den Ernährungszustand erheblich verändern.</p>
+      <p class="lead">Ernährung beeinflusst zahlreiche Erkrankungen - gleichzeitig können Erkrankungen selbst den Ernährungszustand erheblich verändern.</p>
     </div>
   </div>
   <span class="harz-welle"></span>
@@ -1845,7 +1854,7 @@
 
     <div class="inhalt-grid">
       <div class="prose">
-        <!-- Desktop: normaler Fließtext -->
+        <!-- Fließtext am Rechner -->
         <div class="themen-desktop">
           <h2>Unsere Schwerpunkte</h2>
           <div class="inhalt-text" id="ern-akk-1">
@@ -1864,12 +1873,12 @@
           </div>
         </div>
 
-        <!-- Mobile: Swipe-Cards -->
+        <!-- Karten zum Wischen -->
         <div class="themen-mobile-wrap">
           <div class="themen-swipe" id="themen-swipe">
             <div class="themen-card">
               <h2>Ernährungs&shy;medizin ist Medizin.</h2>
-              <p>Ernährung beeinflusst zahlreiche Erkrankungen – gleichzeitig können Erkrankungen selbst den Ernährungszustand erheblich verändern.</p>
+              <p>Ernährung beeinflusst zahlreiche Erkrankungen - gleichzeitig können Erkrankungen selbst den Ernährungszustand erheblich verändern.</p>
             </div>
             <div class="themen-card">
               <h3>Adipositas &amp; Übergewicht</h3>
@@ -1888,17 +1897,17 @@
               <p>Muskelmasse und Muskelkraft sind wichtige Voraussetzungen für Mobilität und Selbstständigkeit. Gerade im höheren Lebensalter oder bei Gewichtsreduktion sollte nicht allein das Körpergewicht betrachtet werden.</p>
             </div>
           </div>
-          <div class="themen-hint" id="themen-hint">Wischen →</div>
+          <div class="themen-hint" id="themen-hint">Wischen</div>
         </div>
       </div>
 
       <div class="sidebar">
         <div class="sidebar-card">
           <h4>Warum Innere Medizin &amp; Ernährung?</h4>
-          <div class="vorteil-zeile"><div class="vorteil-dot">✓</div><span>Ursachen statt Symptome behandeln</span></div>
-          <div class="vorteil-zeile"><div class="vorteil-dot">✓</div><span>Laborbefunde im ernährungsmedizinischen Kontext</span></div>
-          <div class="vorteil-zeile"><div class="vorteil-dot">✓</div><span>Kein Wechsel zwischen verschiedenen Ärzten nötig</span></div>
-          <div class="vorteil-zeile"><div class="vorteil-dot">✓</div><span>Langfristige Begleitung auf Augenhöhe</span></div>
+          <div class="vorteil-zeile"><div class="vorteil-dot"></div><span>Ursachen statt Symptome behandeln</span></div>
+          <div class="vorteil-zeile"><div class="vorteil-dot"></div><span>Laborbefunde im ernährungsmedizinischen Kontext</span></div>
+          <div class="vorteil-zeile"><div class="vorteil-dot"></div><span>Kein Wechsel zwischen verschiedenen Ärzten nötig</span></div>
+          <div class="vorteil-zeile"><div class="vorteil-dot"></div><span>Langfristige Begleitung auf Augenhöhe</span></div>
         </div>
 
         <div class="sidebar-card sidebar-standort">
@@ -1906,7 +1915,7 @@
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"><strong style="color:var(--text);">Wernigerode</strong><br>Oberhof 9 · 38855 Wernigerode<br>Tel 03943 48133</p>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;"><strong style="color:var(--text);">Heudeber</strong><br>Bahnhofstraße 18 · 38855 Heudeber<br>Tel 039458 223<br><span style="font-size:0.8rem;">Ernährungsmedizin nur in Wernigerode</span></p>
           <a href="index.html#standort" class="btn-smart" style="width:100%;justify-content:center;">
-            <span>Anfahrt &amp; Öffnungszeiten</span><span class="btn-circle">&#8594;</span>
+            <span>Anfahrt &amp; Öffnungszeiten</span><span class="btn-circle">&gt;</span>
           </a>
         </div>
 
@@ -1919,7 +1928,7 @@
           <h4>Beratungsgespräch</h4>
           <p>Am Anfang steht immer ein Beratungsgespräch, per Video oder vor Ort in Wernigerode.</p>
           <a href="javascript:void(0)" onclick="openTerminModal('ernaehrung','wn')" class="btn-smart dark" style="width:100%;justify-content:center;">
-            <span>Gespräch vereinbaren</span><span class="btn-circle">&#8594;</span>
+            <span>Gespräch vereinbaren</span><span class="btn-circle">&gt;</span>
           </a>
         </div>
       </div>
@@ -1934,7 +1943,7 @@
             <li><span class="ablauf-nr">03</span><div><strong>Begleitung</strong><p>Verlaufskontrollen in festen Zeitfenstern, die Dr. Müller für die Ernährungsmedizin einplant.</p></div></li>
           </ol>
           <p class="ablauf-notiz">Ernährungsmedizin gibt es nur am Hauptstandort Wernigerode.</p>
-          <a href="index.html#empfang" class="btn-smart dark" data-termin="wn" data-anliegen="ernaehrung"><span>Beratungsgespräch vereinbaren</span><span class="btn-circle">&#8594;</span></a>
+          <a href="index.html#empfang" class="btn-smart dark" data-termin="wn" data-anliegen="ernaehrung"><span>Beratungsgespräch vereinbaren</span><span class="btn-circle">&gt;</span></a>
         </section>
         <nav class="themen-links" aria-label="Weitere Themen">
           <h2>Weitere Themen</h2>
@@ -1961,15 +1970,15 @@
   </div>
 </footer>
 
-<!-- PC-DESKTOP TERMIN-KACHEL (links, immer sichtbar) -->
+<!-- Terminkachel am Rechner -->
 <div class="pc-termin-card" id="pc-termin-card">
   <span class="ptc-label">Termin vereinbaren</span>
   <button class="ptc-row" onclick="openTerminModal(null,'wernigerode')" aria-label="Termin Wernigerode buchen">
-    <span>Wernigerode</span><span class="ptc-arrow">→</span>
+    <span>Wernigerode</span><span class="ptc-arrow">&gt;</span>
   </button>
   <div class="ptc-divider"></div>
   <button class="ptc-row" onclick="openTerminModal(null,'heudeber')" aria-label="Termin Heudeber buchen">
-    <span>Heudeber</span><span class="ptc-arrow">→</span>
+    <span>Heudeber</span><span class="ptc-arrow">&gt;</span>
   </button>
 </div>
 
@@ -1980,7 +1989,7 @@
   function osterSonntag(j){var a=j%19,b=Math.floor(j/100),c=j%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=Math.floor((h+l-7*m+114)/31),p=(h+l-7*m+114)%31+1;return[n,p];}
   function istFeiertag(d){var j=d.getFullYear(),m=d.getMonth()+1,t=d.getDate();for(var i=0;i<feiertage.length;i++){if(feiertage[i][0]===m&&feiertage[i][1]===t)return true;}var o=osterSonntag(j),om=o[0],ot=o[1];var mov=[[om,ot-2],[om,ot+1],[om,ot+39],[om,ot+50],[om,ot+60]];for(var i=0;i<mov.length;i++){var md=new Date(j,mov[i][0]-1,mov[i][1]);if(md.getMonth()+1===m&&md.getDate()===t)return true;}return false;}
   var oz=[[1,[8,12],[16,18]],[2,[13,17]],[3,[8,12]],[4,[8,13]],[5,[9,12]]];
-  function pruefeStatus(){var now=new Date();if(istFeiertag(now))return{offen:false,text:'Heute geschlossen (Feiertag)'};var wd=now.getDay();if(wd===0||wd===6)return{offen:false,text:'Wochenende – geschlossen'};var h=now.getHours(),min=now.getMinutes(),t=h*60+min;var eintrag=oz[wd-1];if(!eintrag)return{offen:false,text:'Heute keine Sprechstunde'};for(var i=0;i<eintrag[1].length;i++){var block=eintrag[1][i];if(t>=block[0]*60&&t<block[1]*60)return{offen:true,text:'Praxis geöffnet'};}return{offen:false,text:'Aktuell geschlossen'};}
+  function pruefeStatus(){var now=new Date();if(istFeiertag(now))return{offen:false,text:'Heute geschlossen (Feiertag)'};var wd=now.getDay();if(wd===0||wd===6)return{offen:false,text:'Wochenende - geschlossen'};var h=now.getHours(),min=now.getMinutes(),t=h*60+min;var eintrag=oz[wd-1];if(!eintrag)return{offen:false,text:'Heute keine Sprechstunde'};for(var i=0;i<eintrag[1].length;i++){var block=eintrag[1][i];if(t>=block[0]*60&&t<block[1]*60)return{offen:true,text:'Praxis geöffnet'};}return{offen:false,text:'Aktuell geschlossen'};}
   var s=pruefeStatus();
   var dot=document.getElementById('live-dot'),txt=document.getElementById('live-txt');
   var mdot=document.getElementById('mob-dot'),mtxt=document.getElementById('mob-txt');
@@ -2004,8 +2013,8 @@ function toggleMobMenu(){
 
 document.getElementById('jahr').textContent=new Date().getFullYear();
 
-    // Modal + Termin
-// Modal System
+    // Fenster und Termin
+// Fenster
     var terminStep = 1;
     var terminAnamneseActive = false;
     var sigCanvas, sigCtx, sigDrawing = false;
@@ -2014,7 +2023,7 @@ document.getElementById('jahr').textContent=new Date().getFullYear();
     var rezStandort = 'wn';
     var medCount = 0;
 
-    // Slot-Karte: Beispielzeiten pro Standort (keine echte Verfügbarkeit)
+    // Terminkarte: Beispielzeiten, keine echte Verfügbarkeit
 var tageKurz = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 var monateKurz = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 
@@ -2075,7 +2084,7 @@ function slotKarteInit() {
 
 document.addEventListener('DOMContentLoaded', slotKarteInit);
 
-// Weitere-Termine-Popup
+// Weitere Termine
 var wtDaten = {
   wn: [
     { wochentag: 1, offset: 0, zeit: '10:30' },
@@ -2202,7 +2211,7 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
       }
     });
 
-    // Termin-Wizard
+    // Termin-Ablauf
     var slotsData = {
       wn: [
         { key:'mo', slots:['08:00','08:30*','09:30','10:30*','11:00'] },
@@ -2223,11 +2232,11 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
 
     function getNextMonday() {
       var d = new Date();
-      d.setDate(d.getDate() + 1); // start tomorrow
+      d.setDate(d.getDate() + 1); // ab morgen
       var dow = d.getDay();
       // bis zum nächsten Montag
       var toMon = (dow === 0) ? 1 : (dow === 6) ? 2 : (8 - dow) % 7;
-      if (toMon === 7) toMon = 0; // already Monday? push one week
+      if (toMon === 7) toMon = 0; // wenn schon Montag, eine Woche weiter
       d.setDate(d.getDate() + toMon);
       return d;
     }
@@ -2346,7 +2355,7 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
         buildSummary();
       } else {
         footer.style.display = 'flex';
-        next.textContent = (terminAnamneseActive || (terminStep === 3 && !isNeu)) ? 'Abschließen' : 'Weiter →';
+        next.textContent = (terminAnamneseActive || (terminStep === 3 && !isNeu)) ? 'Abschließen' : 'Weiter';
       }
       if (terminStep === 2 && !terminAnamneseActive) {
         buildSlotContainer('slots-wn', slotsData.wn);
@@ -2452,10 +2461,10 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
     function buildSummary() {
       var rows = [
         ['Name', (document.getElementById('tm-vorname').value + ' ' + document.getElementById('tm-nachname').value).trim()],
-        ['Standort', selectedSlot ? selectedSlot.standort : '—'],
-        ['Termin', selectedSlot ? (selectedSlot.day + ', ' + selectedSlot.time + ' Uhr') : '—'],
-        ['Anliegen', anliegenMap[getRadioVal('rc-anliegen')] || '—'],
-        ['Patientenart', patientMap[getRadioVal('rc-patienttyp')] || '—']
+        ['Standort', selectedSlot ? selectedSlot.standort : '-'],
+        ['Termin', selectedSlot ? (selectedSlot.day + ', ' + selectedSlot.time + ' Uhr') : '-'],
+        ['Anliegen', anliegenMap[getRadioVal('rc-anliegen')] || '-'],
+        ['Patientenart', patientMap[getRadioVal('rc-patienttyp')] || '-']
       ];
       var html = rows.map(function(r){
         return '<div class="summary-row-m"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
@@ -2491,7 +2500,7 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
       var wrap = document.createElement('div');
       wrap.className = 'med-row-wrap-m'; wrap.id = id;
       var removeBtn = medCount > 1
-        ? '<button class="med-remove-m" onclick="removeMedRow(\'' + id + '\')">&#10005; Entfernen</button>'
+        ? '<button class="med-remove-m" onclick="removeMedRow(\'' + id + '\')">Entfernen</button>'
         : '';
       wrap.innerHTML = '<div class="med-row-head-m"><span class="med-row-lbl">Medikament ' + medCount + '</span>' + removeBtn + '</div>' +
         '<div class="m-form-group"><label class="m-form-label">Medikamentname</label>' +
@@ -2540,23 +2549,23 @@ function openTerminModal(vorauswahlAnliegen, vorauswahlStandort) {
         if (n) medLines.push((i+1) + '. ' + n + (dosis ? ', ' + dosis : '') + (pack ? ', ' + pack : ''));
       });
       if (medLines.length === 0) { alert('Bitte geben Sie mindestens ein Medikament ein.'); return; }
-      var gebFmt = geb ? new Date(geb).toLocaleDateString('de-DE') : '—';
+      var gebFmt = geb ? new Date(geb).toLocaleDateString('de-DE') : '-';
       var standortStr = rezStandort === 'wn' ? 'Wernigerode (Oberhof 9)' : 'Heudeber (Bahnhofstraße 18)';
       var body = 'Folgerezept-Anforderung über die Website\n' +
-        '================================================\n\n' +
+        '\n' +
         'PATIENTENDATEN\n' +
         'Name:           ' + vn + ' ' + nn + '\n' +
         'Geburtsdatum:   ' + gebFmt + '\n' +
-        'Krankenkasse:   ' + (kasse || '—') + '\n' +
+        'Krankenkasse:   ' + (kasse || '-') + '\n' +
         'Telefon:        ' + tel + '\n' +
-        'E-Mail:         ' + (email || '—') + '\n\n' +
+        'E-Mail:         ' + (email || '-') + '\n\n' +
         'MEDIKAMENTE\n' +
         medLines.join('\n') + '\n\n' +
         'ABHOLSTANDORT:  ' + standortStr + '\n\n' +
-        '================================================\n' +
+        '' +
         'Bitte telefonisch unter 03943 48133 melden bei Rückfragen.\n' +
-        'Anfrage automatisch über landharzpraxis.de erstellt.';
-      var subject = 'Folgerezept-Anforderung – ' + vn + ' ' + nn + ' (' + gebFmt + ')';
+        'Anfrage über landharzpraxis.de.';
+      var subject = 'Folgerezept-Anforderung - ' + vn + ' ' + nn + ' (' + gebFmt + ')';
       var btn = document.querySelector('#modal-rezept .btn-custom-dark');
       document.querySelector('#modal-rezept .modal-body').innerHTML = '<div style="text-align:center;padding:40px 20px;"><h3 style="font-family: var(--font-sans);color:var(--olive-haupt);margin-bottom:10px;">Bitte telefonisch bestellen</h3><p style="color:var(--text-muted);font-size:0.88rem;line-height:1.6;">Die Online-Anforderung ist noch nicht freigeschaltet, Ihre Angaben wurden nicht übertragen. Folgerezepte bestellen Sie bis dahin telefonisch: Wernigerode <a href="tel:+49394348133" style="color:var(--olive-haupt);">03943 48133</a>, Heudeber <a href="tel:+4939458223" style="color:var(--olive-haupt);">039458 223</a>.</p></div>';
     }
@@ -2587,10 +2596,10 @@ function toggleMobMenu() {
   document.querySelectorAll('.reveal-sec').forEach(function(el) { io.observe(el); });
 })();
 
-// DEMO-MODUS: Terminprozess automatisch durchspielen
+// Demo: Terminablauf durchspielen
 var demoLaeuft = false;
 
-// Hilfsfunktion: Unterschrift animiert zeichnen (sichtbarer Stift-Effekt)
+// Unterschrift zeichnen
 function demoZeichneUnterschrift() {
   var canvas = document.getElementById('anamnese-canvas');
   if (!canvas) return;
@@ -2612,7 +2621,7 @@ function demoZeichneUnterschrift() {
     var w = rect.width;
     var h = rect.height;
 
-    // Bezier-Punkte per t-Interpolation berechnen
+    // Kurvenpunkte berechnen
     function bezierPunkt(t, p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y) {
       var u = 1-t;
       return {
@@ -2639,7 +2648,7 @@ function demoZeichneUnterschrift() {
       }
     });
 
-    // Animiert zeichnen: ein Punkt pro Frame (~14ms = 60fps)
+    // Punktweise zeichnen
     var idx = 0;
     sigCtx.beginPath();
     sigCtx.moveTo(punkte[0].x, punkte[0].y);
@@ -2661,7 +2670,7 @@ function demoZeichneUnterschrift() {
   setTimeout(tryDraw, 200);
 }
 
-// DEMO 1: Bestandspatient (einfacher Durchlauf)
+// Demo Bestandspatient
 function startDemoBestand() {
   if (demoLaeuft) return;
   demoLaeuft = true;
@@ -2697,7 +2706,7 @@ function startDemoBestand() {
   setTimeout(function() { terminStep=4; updateTerminStep(); demoLaeuft=false; }, 6500);
 }
 
-// DEMO 2: Neupatient mit Anamnesebogen + Unterschrift
+// Demo Neupatient
 function startDemoNeu() {
   if (demoLaeuft) return;
   demoLaeuft = true;
@@ -2711,7 +2720,7 @@ function startDemoNeu() {
     var al = document.querySelectorAll('#rc-anliegen .radio-card-m');
     if (al[1]) selectRadioM(al[1], 'rc-anliegen'); // Vorsorge / Check-Up
   }, 1400);
-  // Weiter → Anamnesebogen (terminAnamneseActive = true)
+  // weiter zum Anamnesebogen
   setTimeout(function() {
     terminAnamneseActive = true;
     updateTerminStep();
@@ -2758,7 +2767,7 @@ function startDemoNeu() {
   setTimeout(function() { terminStep=4; updateTerminStep(); demoLaeuft=false; }, 12100);
 }
 
-// Demo-Buttons (floating, unten rechts)
+// Demo-Knoepfe unten rechts
 document.addEventListener('DOMContentLoaded', function() {
   var wrap = document.createElement('div');
   wrap.id = 'demo-buttons-wrap';
@@ -2771,9 +2780,9 @@ document.addEventListener('DOMContentLoaded', function() {
   document.body.appendChild(wrap);
 });
 
-// Standort-Filter: Hero-Chips + Standorte-Sektion
+// Standort-Filter
 function filterStandort(which) {
-  // Standort merken + Header-Pill aktualisieren
+  // Standort merken und Anzeige aktualisieren
   aktuellerStandort = which;
 
   // Chips aktiv setzen
@@ -2801,7 +2810,7 @@ function filterStandort(which) {
 
 
 
-// kompass aufklappen — nur beim Scrollen, nicht beim Laden
+// Kompass nur beim Scrollen aufklappen
 (function() {
   var card = document.querySelector('.compass-sec');
   if (!card) return;
@@ -2823,7 +2832,7 @@ function filterStandort(which) {
           <div class="modal-step-label" id="tm-step-label">Schritt 1 von 4</div>
           <h3 class="modal-title" id="tm-title">Anliegen w&#228;hlen</h3>
         </div>
-        <button class="modal-close" onclick="closeModal('modal-termin')" aria-label="Schlie&#223;en">&#10005;</button>
+        <button class="modal-close" onclick="closeModal('modal-termin')" aria-label="Schlie&#223;en">x</button>
       </div>
       <div class="modal-body">
         <div class="modal-steps">
@@ -2877,7 +2886,7 @@ function filterStandort(which) {
           <div style="text-align:right; margin-bottom:10px;">
             <button onclick="terminAnamneseActive=false; terminStep=4; updateTerminStep();" type="button"
               style="background:none; border:none; color:var(--text-muted); font-size:0.79rem; cursor:pointer; text-decoration:underline; font-family:var(--font-sans); padding:4px 8px;">
-              Überspringen, Bogen vor Ort ausfüllen &rarr;
+              Überspringen, Bogen vor Ort ausfüllen
             </button>
           </div>
           <div class="m-form-group">
@@ -2917,7 +2926,7 @@ function filterStandort(which) {
               <canvas id="anamnese-canvas"></canvas>
               <button class="sig-clear" onclick="clearSignatur()" type="button">Löschen</button>
             </div>
-            <p class="sig-hint">Mit Finger (Touchscreen) oder Maus unterschreiben — rechtlich ausreichend für Anamnesebögen (einfache elektronische Signatur).</p>
+            <p class="sig-hint">Mit Finger (Touchscreen) oder Maus unterschreiben - rechtlich ausreichend für Anamnesebögen (einfache elektronische Signatur).</p>
           </div>
         </div>
 
@@ -2925,7 +2934,7 @@ function filterStandort(which) {
         <div id="tm-s2" style="display:none;">
           <div class="dsgvo-box termin-vorschau">
             <strong>Vorschau:</strong> Die Uhrzeiten sind Beispiele, keine echten freien Termine.<span class="t2med-folgt"> Die Online-Buchung über T2med folgt. Bis dahin vergeben wir Termine telefonisch: Wernigerode <a href="tel:+49394348133" style="color:var(--olive-haupt);">03943 48133</a>, Heudeber <a href="tel:+4939458223" style="color:var(--olive-haupt);">039458 223</a>.</span>
-            <a class="t2med-btn" href="#" target="_blank" rel="noopener" hidden style="display:none; color:var(--olive-haupt); font-weight:600;">Freie Termine online über T2med ansehen &rarr;</a>
+            <a class="t2med-btn" href="#" target="_blank" rel="noopener" hidden style="display:none; color:var(--olive-haupt); font-weight:600;">Freie Termine online über T2med ansehen</a>
           </div>
           <p class="step-intro">Standort w&#228;hlen:</p>
           <div class="standort-toggle-m">
@@ -3003,20 +3012,20 @@ function filterStandort(which) {
             <p class="t2med-folgt" style="font-size:0.84rem; color:var(--text-muted); line-height:1.65; max-width:390px; margin:0 auto;">Die Online-Buchung ist noch nicht freigeschaltet, Ihre Angaben wurden nicht übertragen. Die Buchung über T2med folgt. Bitte vereinbaren Sie Ihren Termin telefonisch: Wernigerode <a href="tel:+49394348133" style="color:var(--olive-haupt);">03943 48133</a>, Heudeber <a href="tel:+4939458223" style="color:var(--olive-haupt);">039458 223</a>.</p>
             <a class="btn-custom btn-custom-dark t2med-btn" href="#" target="_blank" rel="noopener" hidden style="display:none; margin-top:10px;">Termin online über T2med buchen</a>
             <div class="summary-box-m" id="tm-summary"></div>
-            <button class="btn-custom btn-custom-dark" style="margin-top:6px;" onclick="closeModal('modal-termin')">Fertig &#10003;</button>
+            <button class="btn-custom btn-custom-dark" style="margin-top:6px;" onclick="closeModal('modal-termin')">Fertig</button>
           </div>
         </div>
 
-        <!-- Footer-Buttons -->
+        <!-- Knöpfe unten -->
         <div class="modal-footer-btns" id="tm-footer">
-          <button class="btn-custom" id="tm-back" style="visibility:hidden;" onclick="terminBack()">&#8592; Zur&#252;ck</button>
-          <button class="btn-custom btn-custom-dark" id="tm-next" onclick="terminNext()">Weiter &#8594;</button>
+          <button class="btn-custom" id="tm-back" style="visibility:hidden;" onclick="terminBack()">Zur&#252;ck</button>
+          <button class="btn-custom btn-custom-dark" id="tm-next" onclick="terminNext()">Weiter</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Folgerezept -->
+  <!-- Fenster Folgerezept -->
   <div class="modal-overlay" id="modal-rezept" onclick="closeOnBackdrop(event,'modal-rezept')">
     <div class="modal-box">
       <div class="modal-header">
@@ -3024,7 +3033,7 @@ function filterStandort(which) {
           <div class="modal-step-label">Digitaler Empfang</div>
           <h3 class="modal-title">Folgerezept anfordern</h3>
         </div>
-        <button class="modal-close" onclick="closeModal('modal-rezept')" aria-label="Schlie&#223;en">&#10005;</button>
+        <button class="modal-close" onclick="closeModal('modal-rezept')" aria-label="Schlie&#223;en">x</button>
       </div>
       <div class="modal-body">
         <div class="info-box-m">
@@ -3087,11 +3096,11 @@ function filterStandort(which) {
     </div>
   </div>
 
-  <!-- Weitere Termine Popup -->
-<!-- Desktop Floating Annotation Card -->
+  <!-- Weitere Termine -->
+<!-- Terminkachel -->
 
 
-  <!-- Mobile Bottom Bar -->
+  <!-- Untere Leiste -->
   <div class="mobile-bottom-bar">
     <button class="bar-loc-btn" onclick="openTerminModal(null,'wernigerode')">
       <span class="terracotta-dot"></span>
@@ -3110,7 +3119,7 @@ function filterStandort(which) {
     </button>
   </div>
   <script>
-  // Bottom Bar: bei Footer ausblenden
+  // Untere Leiste an der Fußzeile ausblenden
   (function() {
     var bar = document.querySelector('.mobile-bottom-bar');
     var footer = document.querySelector('footer');
@@ -3129,14 +3138,14 @@ function filterStandort(which) {
   </script>
 
   <script>
-  // Themen-Swipe Hint
+  // Wisch-Hinweis
   (function() {
     var swipe = document.getElementById('themen-swipe');
     var hint = document.getElementById('themen-hint');
     if (!swipe || !hint) return;
     swipe.addEventListener('scroll', function() {
       var atEnd = swipe.scrollLeft + swipe.clientWidth >= swipe.scrollWidth - 20;
-      hint.textContent = atEnd ? '← Zurück' : 'Wischen →';
+      hint.textContent = atEnd ? 'Zurück' : 'Wischen';
     }, { passive: true });
   })();
   </script>

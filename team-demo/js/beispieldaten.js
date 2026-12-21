@@ -1,4 +1,4 @@
-// Beispieldaten für die Demo – alle Namen sind erfunden
+// Beispieldaten für die Demo - alle Namen sind erfunden
 var TEAM = [
   { id: 'kb', name: 'Katrin Bergmann', kurz: 'Katrin', rolle: 'Empfang' },
   { id: 'sl', name: 'Sandra Lorenz', kurz: 'Sandra', rolle: 'Rezepte' },
@@ -83,11 +83,11 @@ var ANFRAGEN = [
 
 var TEXTE = [
   { bereich: 'Begrüßung', vorher: null, titel: 'Ihre Hausarztpraxis in Wernigerode',
-    text: 'Wir sind für Sie da – mit Zeit für Ihre Fragen und einer Medizin, die den ganzen Menschen sieht.' },
+    text: 'Wir sind für Sie da - mit Zeit für Ihre Fragen und einer Medizin, die den ganzen Menschen sieht.' },
   { bereich: 'Hinweis', vorher: null, titel: 'Praxis am 20.11. geschlossen',
     text: 'Am Freitag, 20.11., bleibt die Praxis wegen Fortbildung geschlossen. Vertretung: Praxis am Markt.' },
   { bereich: 'Sprechzeiten', vorher: null, titel: 'Sprechzeiten',
-    text: 'Wernigerode: Mo 7:30–12:30, Di 13–18, Mi 7–12, Do 7:30–13, Fr 8–12 Uhr\nHeudeber: Mo 8–13, Di 8–13, Mi 7–12, Do 13–18, Fr 8–13 Uhr' }
+    text: 'Wernigerode: Mo 7:30-12:30, Di 13-18, Mi 7-12, Do 7:30-13, Fr 8-12 Uhr\nHeudeber: Mo 8-13, Di 8-13, Mi 7-12, Do 13-18, Fr 8-13 Uhr' }
 ];
 
 // Demo: gespeicherte Klicks aus diesem Browser laden
