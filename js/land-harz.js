@@ -1,5 +1,7 @@
 // Kleine Helfer für alle Seiten
 // laeuft auf allen Seiten, macht nur was, wenn die Elemente da sind
+// Kein Tracking und kein Cookie-Banner. Die Seite braucht beides nicht.
+console.log('Hallo im Quelltext. Gebaut von Alex (praxisecht.de). Wenn irgendwo was klemmt, einfach kurz schreiben: anfrage@praxisecht.de');
 
 // Schalter Terminbuchung
 // t2med.aktiv auf true und api/link eintragen: Buchungsfenster und später die Schnittstelle
@@ -54,7 +56,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 function oeffneAkk(btn, auf) {
     var box = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!box) return;
+    if (!box) return; // fehlt das Ziel, einfach nichts tun
     btn.setAttribute('aria-expanded', auf ? 'true' : 'false');
     box.hidden = !auf;
     const item = btn.closest('.akk-item');
